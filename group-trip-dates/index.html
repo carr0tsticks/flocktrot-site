@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Find Group Trip Dates That Work for Everyone | FlockTrot</title>
+<meta name="description" content="Pick dates for a group trip without the endless thread. Send one link, everyone taps what works, and the best dates show up. Free, and voters need no account.">
+<link rel="canonical" href="https://www.flocktrot.com/group-trip-dates/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#FAF3E7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14180F" media="(prefers-color-scheme: dark)">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FlockTrot">
+<meta property="og:url" content="https://www.flocktrot.com/group-trip-dates/">
+<meta property="og:title" content="Find group trip dates that work for everyone">
+<meta property="og:description" content="Send one link, each family or person taps what works, and the best dates show up on their own. Free, and voters need no account.">
+<meta property="og:image" content="https://www.flocktrot.com/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "FlockTrot", "item": "https://www.flocktrot.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Find trip dates", "item": "https://www.flocktrot.com/group-trip-dates/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does everyone need an account to vote on trip dates?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Only the person who starts the vote signs up. Everyone else opens the voting link, picks their name or their group, and taps the dates that work. There is nothing to install." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a family answer once for everyone?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. A vote can take one answer per group, so each family or couple answers together, or one answer per person." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can someone change their answer?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Opening the same link again lets them change it until the dates are locked in." }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens once we pick dates?",
+          "acceptedAnswer": { "@type": "Answer", "text": "The organiser locks in the winning dates and they become the trip's dates. From there the group plans the itinerary, the packing list and the shared costs in the same place." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is it free?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. FlockTrot is free in a web browser, on iPhone and on Android, with no subscription and no ads." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header" id="top">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="/">
+      <img src="/img/logo.webp" srcset="/img/logo.webp 1x, /img/logo@2x.webp 2x" width="204" height="46" alt="FlockTrot" style="height:40px;width:auto" decoding="async">
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/#features" class="nav-hide-sm">Features</a>
+      <a href="/#tools" class="nav-hide-sm">Free tools</a>
+      <a href="https://app.flocktrot.com" data-app-link>Sign in</a>
+      <a href="https://app.flocktrot.com" class="btn btn--primary btn--sm" data-app-link>Sign up free</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="tool-hero">
+    <div class="wrap">
+      <p class="crumbs"><a href="/">FlockTrot</a> / Free tools</p>
+      <div class="tool-hero__grid">
+        <div>
+          <span class="eyebrow">Free · voters need no account</span>
+          <h1>Find trip dates that work for everyone</h1>
+          <p class="tool-hero__lede">
+            Skip the thread where six people each suggest a different weekend. Send
+            one link, let each family or person tap what works, and the best dates
+            show up on their own.
+          </p>
+        </div>
+        <picture>
+          <source srcset="/img/birds/pip-dark.png" media="(prefers-color-scheme: dark)">
+          <img class="bird" src="/img/birds/pip.png" width="301" height="353" alt="">
+        </picture>
+      </div>
+    </div>
+  </section>
+
+  <section class="tool-section">
+    <div class="wrap">
+      <section class="panel" aria-labelledby="demo-h">
+        <div class="tool__title">
+          <h2 id="demo-h">Try it: tap any answer to change it</h2>
+          <p class="tool__hint">An example vote with made-up families</p>
+        </div>
+        <noscript><p class="note">The example needs JavaScript turned on.</p></noscript>
+        <div class="vote" id="vote"></div>
+        <p class="vote-key" id="verdict" aria-live="polite"></p>
+        <div class="tool__actions" style="align-items:center">
+          <a class="btn btn--primary" href="https://app.flocktrot.com" data-app-link style="flex:0 1 auto">Start a real vote free</a>
+          <p class="tool__hint" style="flex:1 1 260px">Only the organiser signs up. Everyone else answers from the link, with nothing to install.</p>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section class="section section--deep" style="padding-block:var(--space-8)">
+    <div class="wrap">
+      <div class="section__head">
+        <span class="eyebrow">How it works</span>
+        <h2>Three steps to dates everyone agreed on</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step__num" aria-hidden="true">1</div>
+          <h3>Start the trip without dates</h3>
+          <p>Sign up free in your browser, name the trip and choose <strong>Let the group decide</strong>. No dates needed yet.</p>
+        </div>
+        <div class="step">
+          <div class="step__num" aria-hidden="true">2</div>
+          <h3>Choose how people pick</h3>
+          <p>Every Friday to Sunday between two dates, a few options you hand-pick, or an open calendar where everyone marks the days they're free.</p>
+        </div>
+        <div class="step">
+          <div class="step__num" aria-hidden="true">3</div>
+          <h3>Send the link, then lock it in</h3>
+          <p>People answer Works, Maybe or Can't from the link. When the best dates are clear, lock them in and they become the trip's dates.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt guide-section">
+    <div class="wrap wrap--prose prose guide">
+      <h2>How to pick dates for a group trip</h2>
+      <p>
+        Dates are the first decision of any group trip and the one most likely to
+        stall it. Nothing else can be booked until they're settled, and an open
+        "when is everyone free?" rarely gets a straight answer.
+      </p>
+
+      <h3>Offer choices, not an open question</h3>
+      <p>
+        "When works?" gets you six different answers. "Which of these four weekends
+        works?" gets you a result. Narrow it to a handful of real options before
+        you ask.
+      </p>
+
+      <h3>Ask once per household</h3>
+      <p>
+        On a trip of several families or couples, each household already knows
+        its own calendar. One answer per family is quicker to collect and easier
+        to read than one from every person.
+      </p>
+
+      <h3>Let people say maybe</h3>
+      <p>
+        A maybe is useful. A weekend where everyone can go and one family is a
+        maybe usually beats one that half the group has ruled out, and you only
+        see that if maybe is an answer.
+      </p>
+
+      <h3>Set a deadline</h3>
+      <p>
+        Without one, the vote waits on the slowest person. A week or two is
+        enough, and it gives you a reason to nudge whoever hasn't answered.
+      </p>
+
+      <h3>Lock it in and move on</h3>
+      <p>
+        Once a date is clearly ahead, call it. The campsites, cabins and flights
+        people are waiting to book don't get cheaper while the group chat
+        deliberates.
+      </p>
+
+      <h2>Common questions</h2>
+      <div class="faq" style="margin-top:var(--space-5)">
+        <details>
+          <summary>Does everyone need an account to vote?</summary>
+          <div class="faq__body"><p>No. Only the person who starts the vote signs up. Everyone else opens the voting link, picks their name or their group, and taps the dates that work. There's nothing to install.</p></div>
+        </details>
+        <details>
+          <summary>Can a family answer once for everyone?</summary>
+          <div class="faq__body"><p>Yes. A vote can take one answer per group, so each family or couple answers together, or one answer per person.</p></div>
+        </details>
+        <details>
+          <summary>Can someone change their answer?</summary>
+          <div class="faq__body"><p>Yes. Opening the same link again lets them change it until the dates are locked in.</p></div>
+        </details>
+        <details>
+          <summary>What happens once we pick dates?</summary>
+          <div class="faq__body"><p>The organiser locks in the winning dates and they become the trip's dates. From there the group plans the itinerary, the packing list and the shared costs in the same place.</p></div>
+        </details>
+        <details>
+          <summary>Is it free?</summary>
+          <div class="faq__body"><p>Yes. FlockTrot is free in a web browser, on iPhone and on Android, with no subscription and no ads.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section more-tools">
+    <div class="wrap">
+      <div class="section__head">
+        <span class="eyebrow">More free tools</span>
+        <h2>Planning the rest of the trip?</h2>
+      </div>
+      <div class="tool-cards tool-cards--2">
+        <a class="card tool-card" href="/split-trip-costs/">
+          <picture>
+            <source srcset="/img/birds/penny-dark.png" media="(prefers-color-scheme: dark)">
+            <img class="bird" src="/img/birds/penny.png" width="288" height="358" alt="" loading="lazy">
+          </picture>
+          <div>
+            <h3>Trip cost splitter</h3>
+            <p>Split costs by person or by family and see who owes who.</p>
+            <span class="tool-card__go">Open the splitter</span>
+          </div>
+        </a>
+        <a class="card tool-card" href="/group-camping-checklist/">
+          <picture>
+            <source srcset="/img/birds/moss-dark.png" media="(prefers-color-scheme: dark)">
+            <img class="bird" src="/img/birds/moss.png" width="297" height="353" alt="" loading="lazy">
+          </picture>
+          <div>
+            <h3>Group camping checklist</h3>
+            <p>What the group shares, what everyone brings, and who's bringing it.</p>
+            <span class="tool-card__go">Open the checklist</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__top site-footer__top--tools">
+      <div class="site-footer__brand">
+        <a class="brand" href="/">
+          <img src="/img/logo.webp" srcset="/img/logo.webp 1x, /img/logo@2x.webp 2x" width="204" height="46" alt="FlockTrot" style="height:40px;width:auto" loading="lazy" decoding="async">
+        </a>
+        <p>The group trip planner for friends and family: camping, cabins, road trips and more. Free on the web, iPhone and Android.</p>
+      </div>
+      <div>
+        <h4>FlockTrot</h4>
+        <ul>
+          <li><a href="/#features">Features</a></li>
+          <li><a href="https://app.flocktrot.com" data-app-link>Sign up free on the web</a></li>
+          <li><a href="https://apps.apple.com/us/app/flocktrot/id6800438059" rel="noopener">App Store</a></li>
+          <li><a href="https://play.google.com/store/apps/details?id=com.flocktrot.camptripplanner" rel="noopener">Google Play</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Free tools</h4>
+        <ul>
+          <li><a href="/split-trip-costs/">Trip cost splitter</a></li>
+          <li><a href="/group-camping-checklist/">Group camping checklist</a></li>
+          <li><a href="/group-trip-dates/">Find trip dates</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Help &amp; legal</h4>
+        <ul>
+          <li><a href="/#support">Support</a></li>
+          <li><a href="mailto:flocktrot@gmail.com">flocktrot@gmail.com</a></li>
+          <li><a href="/privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="/terms-of-service.html">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="site-footer__legal">
+      <p>The example on this page runs in your browser and saves nothing. A real vote is kept with your FlockTrot trip. See our <a href="/privacy-policy.html">Privacy Policy</a>.</p>
+      <p>© 2026 FlockTrot</p>
+    </div>
+  </div>
+</footer>
+
+<script src="/tools.js"></script>
+<script>
+(function () {
+  "use strict";
+  var el = FT.el;
+  FT.tagAppLinks("trip-dates");
+
+  // An example vote, the way a real one reads: one answer per family, four
+  // Friday-to-Sunday weekends about two months out. Made-up families.
+  var WHO = ["The Parkers", "Maya & Jo", "Sam", "The Okafors"];
+  var LABEL = { yes: "Works", maybe: "Maybe", no: "Can't" };
+  var NEXT = { yes: "maybe", maybe: "no", no: "yes" };
+  var answers = [
+    ["yes", "yes", "no", "maybe"],
+    ["no", "yes", "yes", "yes"],
+    ["yes", "maybe", "yes", "no"],
+    ["maybe", "yes", "no", "yes"]
+  ];
+  var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  var first = new Date();
+  first.setHours(12, 0, 0, 0);
+  first.setDate(first.getDate() + 49);
+  while (first.getDay() !== 5) first.setDate(first.getDate() + 1);
+  var weekends = [0, 1, 2, 3].map(function (i) {
+    var a = new Date(first); a.setDate(a.getDate() + i * 7);
+    var b = new Date(a); b.setDate(b.getDate() + 2);
+    return MONTHS[a.getMonth()] + " " + a.getDate() + " – " + (a.getMonth() === b.getMonth() ? "" : MONTHS[b.getMonth()] + " ") + b.getDate();
+  });
+
+  function tally(col) {
+    var t = { yes: 0, maybe: 0, no: 0 };
+    answers.forEach(function (row) { t[row[col]]++; });
+    return t;
+  }
+  function render(focusKey) {
+    var totals = weekends.map(function (_, c) { return tally(c); });
+    var best = 0;
+    totals.forEach(function (t, c) {
+      var b = totals[best];
+      if (t.yes > b.yes || (t.yes === b.yes && t.maybe > b.maybe)) best = c;
+    });
+    var box = document.getElementById("vote");
+    box.textContent = "";
+    box.appendChild(el("table", {}, [
+      el("thead", {}, el("tr", {}, [el("td", {})].concat(weekends.map(function (w) {
+        return el("th", { scope: "col" }, [el("b", {}, w), "Fri to Sun"]);
+      })))),
+      el("tbody", {}, WHO.map(function (name, r) {
+        return el("tr", {}, [el("th", { scope: "row" }, name)].concat(weekends.map(function (w, c) {
+          var v = answers[r][c], key = r + "-" + c;
+          return el("td", {}, el("button", {
+            type: "button", "data-v": v, "data-k": key,
+            "aria-label": name + ", " + w + ": " + LABEL[v] + ". Tap to change",
+            onclick: function () { answers[r][c] = NEXT[v]; render(key); }
+          }, LABEL[v]));
+        })));
+      })),
+      el("tfoot", {}, el("tr", {}, [el("th", { scope: "row" }, "So far")].concat(totals.map(function (t, c) {
+        return el("td", {}, [
+          el("b", {}, t.yes + " can go"),
+          t.maybe ? t.maybe + " maybe" : t.no ? t.no + " can't" : "everyone",
+          c === best ? el("div", {}, el("span", { class: "best" }, "Best so far")) : null
+        ]);
+      }))))
+    ]));
+    var b = totals[best];
+    document.getElementById("verdict").textContent =
+      "Best so far: " + weekends[best] + ". " + b.yes + " of " + WHO.length + " can go" +
+      (b.maybe ? ", " + b.maybe + " maybe" : "") + (b.no ? ", " + b.no + " can't" : "") + ".";
+    var again = focusKey && box.querySelector('[data-k="' + focusKey + '"]');
+    if (again) again.focus();
+  }
+  render();
+})();
+</script>
+</body>
+</html>

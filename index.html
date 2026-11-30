@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>FlockTrot — Group Trip Planner for Camping, Cabins &amp; Road Trips</title>
-<meta name="description" content="Free group trip planner for iPhone and Android. Camping, a cabin weekend or a city getaway: build a shared itinerary, split costs and see who's bringing what, all in one app.">
+<title>FlockTrot — Free Group Trip Planner for Web, iPhone &amp; Android</title>
+<meta name="description" content="Plan a group trip free in your browser, with nothing to download, or on iPhone and Android: a shared itinerary, who's bringing what, and split costs.">
 <link rel="canonical" href="https://www.flocktrot.com/">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="theme-color" content="#FAF3E7" media="(prefers-color-scheme: light)">
@@ -18,7 +18,7 @@
 <meta property="og:site_name" content="FlockTrot">
 <meta property="og:url" content="https://www.flocktrot.com/">
 <meta property="og:title" content="FlockTrot — The Group Trip Planner for Friends &amp; Family">
-<meta property="og:description" content="Camping, cabins, road trips or a city getaway: build a shared itinerary, split costs and track who's bringing what, instead of juggling group texts. Free on iPhone and Android.">
+<meta property="og:description" content="Camping, cabins, road trips or a city getaway: build a shared itinerary, split costs and track who's bringing what, instead of juggling group texts. Free in your browser, on iPhone and on Android.">
 <meta property="og:image" content="https://www.flocktrot.com/img/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -26,7 +26,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="FlockTrot — The Group Trip Planner for Friends &amp; Family">
-<meta name="twitter:description" content="Camping, cabins, road trips or a city getaway: build a shared itinerary, split costs and track who's bringing what, instead of juggling group texts. Free on iPhone and Android.">
+<meta name="twitter:description" content="Camping, cabins, road trips or a city getaway: build a shared itinerary, split costs and track who's bringing what, instead of juggling group texts. Free in your browser, on iPhone and on Android.">
 <meta name="twitter:image" content="https://www.flocktrot.com/img/og-image.png">
 
 <!-- Native app banners / deep-link association -->
@@ -119,13 +119,30 @@
       "publisher": { "@id": "https://www.flocktrot.com/#org" }
     },
     {
+      "@type": "WebApplication",
+      "@id": "https://www.flocktrot.com/#webapp",
+      "name": "FlockTrot on the web",
+      "url": "https://app.flocktrot.com/",
+      "applicationCategory": "TravelApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "A current web browser with JavaScript",
+      "description": "The same group trip planner in a web browser, with nothing to download: sign up free with Google or Apple and plan the itinerary, supplies and shared costs with your group.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      },
+      "publisher": { "@id": "https://www.flocktrot.com/#org" }
+    },
+    {
       "@type": "FAQPage",
       "@id": "https://www.flocktrot.com/#faq",
       "mainEntity": [
         {
           "@type": "Question",
           "name": "Is FlockTrot free?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. FlockTrot is free to download and use on both iPhone and Android. There is no paid tier, no subscription, and no ads." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. FlockTrot is free in a web browser, on iPhone and on Android. There is no paid tier, no subscription, and no ads." }
         },
         {
           "@type": "Question",
@@ -135,7 +152,12 @@
         {
           "@type": "Question",
           "name": "Does everyone in the group need the app?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Everyone who wants to see or edit the shared plan needs FlockTrot, since the itinerary, supplies and expenses all live in the app. It's free on both iPhone and Android, so nobody is left out because of their phone." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Everyone who wants to see or edit the shared plan needs a free FlockTrot account, since the itinerary, supplies and expenses all live there. Nobody has to install anything: it works in a web browser at app.flocktrot.com as well as on iPhone and Android." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use FlockTrot on my computer?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Go to app.flocktrot.com and sign up or sign in with Google or Apple. There is nothing to download, and it is the same account as the phone app, so your trips are in both places." }
         },
         {
           "@type": "Question",
@@ -180,6 +202,7 @@
     <nav class="site-nav" aria-label="Primary">
       <a href="#features" class="nav-hide-sm">Features</a>
       <a href="#how" class="nav-hide-sm">How it works</a>
+      <a href="#tools" class="nav-hide-sm nav-hide-md">Free tools</a>
       <a href="#faq" class="nav-hide-sm">FAQ</a>
       <a href="#support">Support</a>
       <a href="https://app.flocktrot.com" data-app-link>Sign in</a>
@@ -591,6 +614,55 @@
     </div>
   </section>
 
+  <!-- ================= FREE TOOLS ================= -->
+  <!-- 2026-11-30: three small tools with pages of their own, so there is more
+       here for search to find than one homepage, and something useful before
+       anyone signs up. Each page ends in a way into the website version. -->
+  <section class="section section--deep" id="tools">
+    <div class="wrap">
+      <div class="section__head">
+        <span class="eyebrow">Free tools</span>
+        <h2>Useful before you even sign up</h2>
+        <p>Three small tools for the parts of a group trip that cause the most back-and-forth. No account needed.</p>
+      </div>
+      <div class="tool-cards">
+        <a class="card tool-card" href="/split-trip-costs/">
+          <picture>
+            <source srcset="img/birds/penny-dark.png" media="(prefers-color-scheme: dark)">
+            <img class="bird" src="img/birds/penny.png" width="288" height="358" alt="" loading="lazy" decoding="async">
+          </picture>
+          <div>
+            <h3>Trip cost splitter</h3>
+            <p>Add who paid for what, split by person or by family, and see who owes who.</p>
+            <span class="tool-card__go">Open the splitter</span>
+          </div>
+        </a>
+        <a class="card tool-card" href="/group-camping-checklist/">
+          <picture>
+            <source srcset="img/birds/moss-dark.png" media="(prefers-color-scheme: dark)">
+            <img class="bird" src="img/birds/moss.png" width="297" height="353" alt="" loading="lazy" decoding="async">
+          </picture>
+          <div>
+            <h3>Group camping checklist</h3>
+            <p>What the group shares, what everyone brings, and a name on every shared item.</p>
+            <span class="tool-card__go">Open the checklist</span>
+          </div>
+        </a>
+        <a class="card tool-card" href="/group-trip-dates/">
+          <picture>
+            <source srcset="img/birds/pip-dark.png" media="(prefers-color-scheme: dark)">
+            <img class="bird" src="img/birds/pip.png" width="301" height="353" alt="" loading="lazy" decoding="async">
+          </picture>
+          <div>
+            <h3>Find trip dates</h3>
+            <p>Send one link, let everyone tap what works, and see the best dates at a glance.</p>
+            <span class="tool-card__go">See how it works</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= USE CASES (SEO content) ================= -->
 
   <!-- ================= FAQ ================= -->
@@ -604,7 +676,7 @@
       <div class="faq">
         <details>
           <summary>Is FlockTrot free?</summary>
-          <div class="faq__body"><p>Yes. FlockTrot is free to download and use on both iPhone and Android. There's no paid tier, no subscription and no ads.</p></div>
+          <div class="faq__body"><p>Yes. FlockTrot is free in a web browser, on iPhone and on Android. There's no paid tier, no subscription and no ads.</p></div>
         </details>
 
         <details>
@@ -702,12 +774,12 @@
 
 <footer class="site-footer">
   <div class="wrap">
-    <div class="site-footer__top">
+    <div class="site-footer__top site-footer__top--tools">
       <div class="site-footer__brand">
         <a class="brand" href="/">
           <img src="img/logo.webp" srcset="img/logo.webp 1x, img/logo@2x.webp 2x" width="204" height="46" alt="FlockTrot" style="height:40px;width:auto" loading="lazy" decoding="async">
         </a>
-        <p>The group trip planner for friends and family: camping, cabins, road trips and more. Free on iPhone and Android.</p>
+        <p>The group trip planner for friends and family: camping, cabins, road trips and more. Free on the web, iPhone and Android.</p>
       </div>
 
       <div>
@@ -721,6 +793,14 @@
         </ul>
       </div>
 
+      <div>
+        <h4>Free tools</h4>
+        <ul>
+          <li><a href="/split-trip-costs/">Trip cost splitter</a></li>
+          <li><a href="/group-camping-checklist/">Group camping checklist</a></li>
+          <li><a href="/group-trip-dates/">Find trip dates</a></li>
+        </ul>
+      </div>
       <div>
         <h4>Help &amp; legal</h4>
         <ul>
