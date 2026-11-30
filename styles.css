@@ -924,7 +924,7 @@ img, svg, video { max-width: 100%; height: auto; display: block; }
 
 /* the homepage header has one link too many for a narrow window once
    "Free tools" is in it: it wrapped onto a second line under about 900px */
-@media (max-width: 900px) { .site-nav a.nav-hide-md { display: none; } }
+@media (max-width: 940px) { .site-nav a.nav-hide-md { display: none; } }
 
 /* four footer columns once the tools are listed */
 .site-footer__top--tools { grid-template-columns: 1.4fr 1fr 1fr 1fr; }
@@ -941,3 +941,10 @@ img, svg, video { max-width: 100%; height: auto; display: block; }
   .input { border: 0; border-bottom: 1px solid #999; border-radius: 0; background: none; min-height: 0; padding: 2px 0; }
   .cl-item { padding: 4px 0; }
 }
+
+/* The three tools, one line under the hero buttons, so they are reachable
+   without scrolling. The full cards sit in the next section down. */
+.hero__tools { margin-top: var(--space-4); display: flex; flex-wrap: wrap; align-items: center; gap: 8px var(--space-3); font-size: .92rem; color: var(--ink-muted); }
+.hero__tools a { padding: 5px 12px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--forest-deep); font-weight: 600; text-decoration: none; }
+.hero__tools a:hover { border-color: var(--forest); }
+@media (max-width: 900px) { .hero__tools { justify-content: center; } }
