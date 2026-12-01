@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Trip Cost Splitter: Split Group Trip Expenses Fairly | FlockTrot</title>
+<meta name="description" content="Free trip cost splitter. Add who's on the trip and what got paid for, split by person or by family, and see who owes who. No sign-up, nothing to download.">
+<link rel="canonical" href="https://www.flocktrot.com/split-trip-costs/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#FAF3E7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14180F" media="(prefers-color-scheme: dark)">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FlockTrot">
+<meta property="og:url" content="https://www.flocktrot.com/split-trip-costs/">
+<meta property="og:title" content="Trip Cost Splitter: who owes who after a group trip">
+<meta property="og:description" content="Add who's on the trip and what got paid for. Split by person or by family and see exactly who owes who. Free, no sign-up.">
+<meta property="og:image" content="https://www.flocktrot.com/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://www.flocktrot.com/split-trip-costs/#tool",
+      "name": "Trip Cost Splitter",
+      "url": "https://www.flocktrot.com/split-trip-costs/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "A current web browser with JavaScript",
+      "description": "Split the costs of a group trip by person or by family and see who owes who. Runs in the browser with no account.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "publisher": { "@type": "Organization", "name": "FlockTrot", "url": "https://www.flocktrot.com/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "FlockTrot", "item": "https://www.flocktrot.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Trip cost splitter", "item": "https://www.flocktrot.com/split-trip-costs/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Should a group trip be split per person or per family?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Per person is the usual choice for anything that scales with head count, like a cabin, groceries or a campsite. Per family or couple suits flat costs that every household uses the same, like firewood or a parking pass. Agree which rule applies before anyone pays." }
+        },
+        {
+          "@type": "Question",
+          "name": "How do you split a vacation rental between families of different sizes?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Most groups split by head count: divide the total by the number of people, then multiply by the size of each family. Some split by bedroom instead. In the splitter, set each family's head count and choose By head count, or choose Equally per group to give every household the same share." }
+        },
+        {
+          "@type": "Question",
+          "name": "What about someone who skipped an activity?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Leave them out of that cost. Under Split between, switch off anyone the cost did not cover, and it is divided among the rest." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is what I type saved or sent anywhere?",
+          "acceptedAnswer": { "@type": "Answer", "text": "It stays in your own browser. Nothing is sent to FlockTrot. Copy a link puts the whole split inside the link itself, so whoever you send it to can open it." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header" id="top">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="/">
+      <img src="/img/logo.webp" srcset="/img/logo.webp 1x, /img/logo@2x.webp 2x" width="204" height="46" alt="FlockTrot" style="height:40px;width:auto" decoding="async">
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/#features" class="nav-hide-sm">Features</a>
+      <a href="/#tools" class="nav-hide-sm">Free tools</a>
+      <a href="https://app.flocktrot.com" data-app-link>Sign in</a>
+      <a href="https://app.flocktrot.com" class="btn btn--primary btn--sm" data-app-link>Sign up free</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="tool-hero">
+    <div class="wrap">
+      <p class="crumbs"><a href="/">FlockTrot</a> / Free tools</p>
+      <div class="tool-hero__grid">
+        <div>
+          <span class="eyebrow">Free tool · no sign-up</span>
+          <h1>Split trip costs fairly</h1>
+          <p class="tool-hero__lede">
+            Add who's on the trip and what got paid for. The splitter works out
+            who owes who, by person or by family, so one message settles it.
+          </p>
+        </div>
+        <picture>
+          <source srcset="/img/birds/penny-dark.png" media="(prefers-color-scheme: dark)">
+          <img class="bird" src="/img/birds/penny.png" width="288" height="358" alt="">
+        </picture>
+      </div>
+    </div>
+  </section>
+
+  <section class="tool-section">
+    <div class="wrap">
+      <noscript><p class="note">The splitter needs JavaScript turned on.</p></noscript>
+      <div class="note" id="note" hidden></div>
+
+      <div class="tool">
+        <div class="tool__main">
+          <section class="panel" aria-labelledby="who-h">
+            <div class="tool__title">
+              <h2 id="who-h">Who's splitting?</h2>
+              <p class="tool__hint">A person, a couple or a whole family</p>
+            </div>
+            <div class="rows" id="parties"></div>
+            <button type="button" class="add-row" id="add-party">Add a person or group</button>
+          </section>
+
+          <section class="panel" aria-labelledby="costs-h">
+            <div class="tool__title">
+              <h2 id="costs-h">What got paid for?</h2>
+              <label class="tool__hint" for="cur">Currency
+                <select class="select" id="cur" style="display:inline-block;width:auto;min-height:36px;padding:4px 8px;margin-left:6px">
+                  <option value="$">$</option>
+                  <option value="€">€</option>
+                  <option value="£">£</option>
+                  <option value="">None</option>
+                </select>
+              </label>
+            </div>
+            <div class="rows" id="costs"></div>
+            <button type="button" class="add-row" id="add-cost">Add a cost</button>
+          </section>
+        </div>
+
+        <aside class="tool__side" aria-label="Results">
+          <section class="panel" aria-live="polite">
+            <div class="tool__title"><h2>Who owes who</h2></div>
+            <div id="owes"></div>
+            <div class="total"><span>Trip total</span><strong id="total"></strong></div>
+            <div class="tool__actions">
+              <button type="button" class="btn btn--primary btn--sm" id="copy-summary">Copy the summary</button>
+              <button type="button" class="btn btn--ghost btn--sm" id="copy-link">Copy a link to this split</button>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="tool__title"><h2>The breakdown</h2></div>
+            <div class="ledger-wrap">
+              <table class="ledger">
+                <thead><tr><th scope="col">Who</th><th scope="col">Paid</th><th scope="col">Share</th><th scope="col">Balance</th></tr></thead>
+                <tbody id="ledger"></tbody>
+              </table>
+            </div>
+            <div class="tool__actions">
+              <button type="button" class="btn btn--ghost btn--sm" id="reset">Start a blank one</button>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section--tight" style="padding-top:0">
+    <div class="wrap">
+      <div class="pitch">
+        <picture>
+          <source srcset="/img/birds/penny-dark.png" media="(prefers-color-scheme: dark)">
+          <img class="bird" src="/img/birds/penny.png" width="288" height="358" alt="" loading="lazy">
+        </picture>
+        <div>
+          <h2>On a real trip, the costs keep coming</h2>
+          <p>
+            FlockTrot keeps one running tab for the whole trip. Anyone in the group
+            adds a cost from their phone or laptop, and the balances update for
+            everyone, next to the itinerary and the packing list. Free, in your
+            browser, with nothing to download.
+          </p>
+        </div>
+        <a class="btn btn--primary" href="https://app.flocktrot.com" data-app-link>Start a trip free</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt guide-section">
+    <div class="wrap wrap--prose prose guide">
+      <h2>How to split costs on a group trip</h2>
+      <p>
+        Money is the part of a group trip most likely to turn awkward, and it almost
+        always comes down to one thing: nobody agreed on the rule before the first
+        card was swiped. These are the habits that keep it painless.
+      </p>
+
+      <h3>Pick the rule before anyone pays</h3>
+      <p>
+        There are two fair ways to divide a shared cost. <strong>By head count</strong>
+        charges every person the same, so a family of four pays four shares and a
+        couple pays two. <strong>Equally per group</strong> charges every household
+        the same, whatever its size. Head count suits anything that grows with the
+        number of people: the cabin, the campsite, the groceries. An equal split
+        per household suits flat costs everyone uses alike, such as firewood, ice or
+        a parking pass.
+      </p>
+
+      <h3>Split each cost only between the people it covered</h3>
+      <p>
+        Not everyone does everything. If three people rented kayaks and the rest
+        stayed at camp, the kayaks are split three ways, not across the whole trip.
+        In the splitter, switch off anyone a cost didn't cover under
+        <strong>Split between</strong>.
+      </p>
+
+      <h3>Decide how kids count</h3>
+      <p>
+        Groups usually pick one of three rules: kids count the same as adults, kids
+        count as half, or young kids are free. To count kids as half here, set the
+        family's head count to match. Two adults and two kids at half share is a
+        head count of three.
+      </p>
+
+      <h3>Log costs as they happen</h3>
+      <p>
+        Rebuilding a week of spending from memory and bank statements is where
+        things go missing. Add each cost the day it's paid, with who paid it, and
+        the settling-up at the end takes a minute.
+      </p>
+
+      <h3>Settle up once, at the end</h3>
+      <p>
+        Paying each other back cost by cost means dozens of small transfers. Let
+        the costs pile up, then settle the difference in one go. The splitter nets
+        everything out, so most people make a single payment.
+      </p>
+
+      <h2>Common questions</h2>
+      <div class="faq" style="margin-top:var(--space-5)">
+        <details>
+          <summary>Should a group trip be split per person or per family?</summary>
+          <div class="faq__body"><p>Per person is the usual choice for anything that scales with head count, like a cabin, groceries or a campsite. Per family or couple suits flat costs that every household uses the same, like firewood or a parking pass. Agree which rule applies before anyone pays.</p></div>
+        </details>
+        <details>
+          <summary>How do you split a vacation rental between families of different sizes?</summary>
+          <div class="faq__body"><p>Most groups split by head count: divide the total by the number of people, then multiply by the size of each family. Some split by bedroom instead. In the splitter, set each family's head count and choose <strong>By head count</strong>, or choose <strong>Equally per group</strong> to give every household the same share.</p></div>
+        </details>
+        <details>
+          <summary>What about someone who skipped an activity?</summary>
+          <div class="faq__body"><p>Leave them out of that cost. Under <strong>Split between</strong>, switch off anyone the cost didn't cover, and it's divided among the rest.</p></div>
+        </details>
+        <details>
+          <summary>Is what I type saved or sent anywhere?</summary>
+          <div class="faq__body"><p>It stays in your own browser. Nothing is sent to FlockTrot. <strong>Copy a link</strong> puts the whole split inside the link itself, so whoever you send it to can open it.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section more-tools">
+    <div class="wrap">
+      <div class="section__head">
+        <span class="eyebrow">More free tools</span>
+        <h2>Planning the rest of the trip?</h2>
+      </div>
+      <div class="tool-cards tool-cards--2">
+        <a class="card tool-card" href="/group-camping-checklist/">
+          <picture>
+            <source srcset="/img/birds/moss-dark.png" media="(prefers-color-scheme: dark)">
+            <img class="bird" src="/img/birds/moss.png" width="297" height="353" alt="" loading="lazy">
+          </picture>
+          <div>
+            <h3>Group camping checklist</h3>
+            <p>What the group shares, what everyone brings, and who's bringing it.</p>
+            <span class="tool-card__go">Open the checklist</span>
+          </div>
+        </a>
+        <a class="card tool-card" href="/group-trip-dates/">
+          <picture>
+            <source srcset="/img/birds/pip-dark.png" media="(prefers-color-scheme: dark)">
+            <img class="bird" src="/img/birds/pip.png" width="301" height="353" alt="" loading="lazy">
+          </picture>
+          <div>
+            <h3>Find trip dates</h3>
+            <p>Ask the group which dates work and see the best one at a glance.</p>
+            <span class="tool-card__go">See how it works</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__top site-footer__top--tools">
+      <div class="site-footer__brand">
+        <a class="brand" href="/">
+          <img src="/img/logo.webp" srcset="/img/logo.webp 1x, /img/logo@2x.webp 2x" width="204" height="46" alt="FlockTrot" style="height:40px;width:auto" loading="lazy" decoding="async">
+        </a>
+        <p>The group trip planner for friends and family: camping, cabins, road trips and more. Free on the web, iPhone and Android.</p>
+      </div>
+      <div>
+        <h4>FlockTrot</h4>
+        <ul>
+          <li><a href="/#features">Features</a></li>
+          <li><a href="https://app.flocktrot.com" data-app-link>Sign up free on the web</a></li>
+          <li><a href="https://apps.apple.com/us/app/flocktrot/id6800438059" rel="noopener">App Store</a></li>
+          <li><a href="https://play.google.com/store/apps/details?id=com.flocktrot.camptripplanner" rel="noopener">Google Play</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Free tools</h4>
+        <ul>
+          <li><a href="/split-trip-costs/">Trip cost splitter</a></li>
+          <li><a href="/group-camping-checklist/">Group camping checklist</a></li>
+          <li><a href="/group-trip-dates/">Find trip dates</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Help &amp; legal</h4>
+        <ul>
+          <li><a href="/#support">Support</a></li>
+          <li><a href="mailto:flocktrot@gmail.com">flocktrot@gmail.com</a></li>
+          <li><a href="/privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="/terms-of-service.html">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="site-footer__legal">
+      <p>This tool keeps what you type in your own browser. Nothing is sent to FlockTrot.</p>
+      <p>© 2026 FlockTrot</p>
+    </div>
+  </div>
+</footer>
+
+<script src="/tools.js"></script>
+<script>
+(function () {
+  "use strict";
+  var el = FT.el, KEY = "ft-split-v1";
+  var $ = function (id) { return document.getElementById(id); };
+  FT.tagAppLinks("split-costs");
+
+  // What the page opens with: a cabin weekend, so the first look shows a
+  // worked answer instead of an empty form. Made-up names.
+  var SAMPLE = {
+    cur: "$",
+    parties: [
+      { id: "a", name: "The Parkers", n: 4 },
+      { id: "b", name: "Maya & Jo", n: 2 },
+      { id: "c", name: "Sam", n: 1 }
+    ],
+    items: [
+      { id: "1", what: "Cabin, 2 nights", amt: "840", by: "a", how: "person", among: null },
+      { id: "2", what: "Groceries", amt: "186.40", by: "b", how: "person", among: null },
+      { id: "3", what: "Firewood and ice", amt: "42", by: "c", how: "group", among: null },
+      { id: "4", what: "Kayak rental", amt: "120", by: "c", how: "person", among: ["b", "c"] }
+    ]
+  };
+
+  // Anything read from a link or from storage is checked into this shape.
+  function clean(raw) {
+    if (!raw || typeof raw !== "object" || !Array.isArray(raw.parties)) return null;
+    var seen = {};
+    var parties = raw.parties.slice(0, 30).map(function (p) {
+      p = p || {};
+      var id = FT.text(p.id, 8).replace(/[^a-z0-9]/gi, "") || FT.uid();
+      while (seen[id]) id = FT.uid();
+      seen[id] = true;
+      return { id: id, name: FT.text(p.name, 40), n: FT.int(p.n, 1, 20, 1) };
+    });
+    while (parties.length < 2) { var nid = FT.uid(); seen[nid] = true; parties.push({ id: nid, name: "", n: 1 }); }
+    var items = (Array.isArray(raw.items) ? raw.items : []).slice(0, 80).map(function (it) {
+      it = it || {};
+      var among = Array.isArray(it.among) ? it.among.filter(function (id) { return seen[id]; }) : null;
+      if (among && (!among.length || among.length === parties.length)) among = null;
+      return {
+        id: FT.uid(),
+        what: FT.text(it.what, 60),
+        amt: FT.text(it.amt, 12).replace(/[^0-9.,]/g, ""),
+        by: seen[it.by] ? it.by : parties[0].id,
+        how: it.how === "group" ? "group" : "person",
+        among: among
+      };
+    });
+    var cur = ["$", "€", "£", ""].indexOf(raw.cur) >= 0 ? raw.cur : "$";
+    return { cur: cur, parties: parties, items: items };
+  }
+
+  var loaded = FT.load(KEY);
+  var st = loaded ? clean(loaded.data) : null;
+  var mode = st ? loaded.from : "sample"; // sample | link | saved
+  if (!st) st = clean(SAMPLE);
+
+  function touch() {
+    mode = "saved";
+    FT.save(KEY, st);
+    renderNote();
+  }
+
+  // ---- the sums, in whole cents ----
+  function cents(amt) {
+    var s = String(amt || "").trim();
+    if (/^\d+,\d{1,2}$/.test(s)) s = s.replace(",", "."); // 12,50
+    var n = parseFloat(s.replace(/,/g, ""));
+    return isFinite(n) && n > 0 ? Math.round(n * 100) : 0;
+  }
+  function money(c) {
+    return st.cur + (c / 100).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  function label(p) {
+    var i = st.parties.indexOf(p);
+    return p.name.trim() || "Group " + (i + 1);
+  }
+  function compute() {
+    var paid = {}, share = {}, bal = {}, total = 0;
+    st.parties.forEach(function (p) { paid[p.id] = 0; share[p.id] = 0; });
+    st.items.forEach(function (it) {
+      var c = cents(it.amt);
+      if (!c || paid[it.by] === undefined) return;
+      var among = st.parties.filter(function (p) { return !it.among || it.among.indexOf(p.id) >= 0; });
+      if (!among.length) return;
+      var w = among.map(function (p) { return it.how === "group" ? 1 : p.n; });
+      var W = w.reduce(function (a, b) { return a + b; }, 0);
+      var parts = w.map(function (x) { return Math.floor((c * x) / W); });
+      var left = c - parts.reduce(function (a, b) { return a + b; }, 0);
+      // the odd cents go to the largest remainders, so shares always add up
+      var order = w.map(function (x, i) { return [(c * x) % W, i]; })
+        .sort(function (a, b) { return b[0] - a[0] || a[1] - b[1]; });
+      for (var k = 0; k < left; k++) parts[order[k][1]]++;
+      total += c;
+      paid[it.by] += c;
+      among.forEach(function (p, i) { share[p.id] += parts[i]; });
+    });
+    var debt = [], cred = [];
+    st.parties.forEach(function (p) {
+      bal[p.id] = paid[p.id] - share[p.id];
+      if (bal[p.id] < 0) debt.push([p, -bal[p.id]]);
+      else if (bal[p.id] > 0) cred.push([p, bal[p.id]]);
+    });
+    // settle up: whoever owes most pays whoever is owed most, and repeat
+    var pays = [];
+    var bySize = function (a, b) { return b[1] - a[1]; };
+    while (debt.length && cred.length) {
+      debt.sort(bySize); cred.sort(bySize);
+      var x = Math.min(debt[0][1], cred[0][1]);
+      pays.push({ from: debt[0][0], to: cred[0][0], amt: x });
+      debt[0][1] -= x; cred[0][1] -= x;
+      if (!debt[0][1]) debt.shift();
+      if (!cred[0][1]) cred.shift();
+    }
+    return { total: total, paid: paid, share: share, bal: bal, pays: pays };
+  }
+
+  // Re-draw, then put the keyboard focus back on the control that was used.
+  function redraw(fn, key) {
+    fn();
+    var again = key && document.querySelector('[data-k="' + key + '"]');
+    if (again && !again.disabled) again.focus();
+  }
+  function drawAll() { renderParties(); renderCosts(); renderResults(); }
+
+  // ---- who's splitting ----
+  function renderParties() {
+    var box = $("parties");
+    box.textContent = "";
+    st.parties.forEach(function (p, i) {
+      var name = el("input", {
+        class: "input", type: "text", value: p.name, maxlength: 40, autocomplete: "off",
+        placeholder: "Name, like Sam or The Parkers", "aria-label": "Name of person or group " + (i + 1),
+        oninput: function () { p.name = name.value; touch(); renderResults(); },
+        onchange: renderCosts
+      });
+      var step = FT.stepper(p.n, 1, 20, "people in " + label(p), function (n) {
+        var key = "n-" + p.id + (n > p.n ? "+" : "-");
+        p.n = n; touch(); redraw(drawAll, key);
+      });
+      step.children[0].setAttribute("data-k", "n-" + p.id + "-");
+      step.children[2].setAttribute("data-k", "n-" + p.id + "+");
+      step.appendChild(el("span", { class: "stepper__unit" }, p.n === 1 ? "person" : "people"));
+      var rm = el("button", {
+        type: "button", class: "icon-btn", "aria-label": "Remove " + label(p), disabled: st.parties.length <= 2,
+        onclick: function () {
+          st.parties = st.parties.filter(function (q) { return q !== p; });
+          st.items.forEach(function (it) {
+            if (it.by === p.id) it.by = st.parties[0].id;
+            if (it.among) {
+              it.among = it.among.filter(function (id) { return id !== p.id; });
+              if (!it.among.length || it.among.length === st.parties.length) it.among = null;
+            }
+          });
+          touch(); drawAll();
+        }
+      }, FT.icon("x"));
+      box.appendChild(el("div", { class: "party" }, [name, step, rm]));
+    });
+  }
+
+  // ---- what got paid for ----
+  function renderCosts() {
+    var box = $("costs");
+    box.textContent = "";
+    var groups = st.parties.some(function (p) { return p.n > 1; });
+    st.items.forEach(function (it, i) {
+      var what = el("input", {
+        class: "input", type: "text", value: it.what, maxlength: 60, autocomplete: "off", placeholder: "Groceries, cabin, gas…",
+        oninput: function () { it.what = what.value; touch(); }
+      });
+      var amt = el("input", {
+        class: "input", type: "text", inputmode: "decimal", value: it.amt, maxlength: 12, autocomplete: "off", placeholder: "0.00",
+        oninput: function () { it.amt = amt.value.replace(/[^0-9.,]/g, ""); touch(); renderResults(); }
+      });
+      var by = el("select", {
+        class: "select",
+        onchange: function () { it.by = by.value; touch(); renderResults(); }
+      }, st.parties.map(function (p) { return el("option", { value: p.id, selected: p.id === it.by }, label(p)); }));
+      var how = el("select", {
+        class: "select",
+        onchange: function () { it.how = how.value; touch(); renderResults(); }
+      }, [
+        el("option", { value: "person", selected: it.how === "person" }, "By head count"),
+        el("option", { value: "group", selected: it.how === "group" }, "Equally per group")
+      ]);
+      var rm = el("button", {
+        type: "button", class: "icon-btn", "aria-label": "Remove " + (it.what.trim() || "cost " + (i + 1)),
+        onclick: function () {
+          st.items = st.items.filter(function (x) { return x !== it; });
+          touch(); renderCosts(); renderResults();
+        }
+      }, FT.icon("x"));
+      var chips = st.parties.map(function (p) {
+        var on = !it.among || it.among.indexOf(p.id) >= 0;
+        var key = "c-" + it.id + "-" + p.id;
+        return el("button", {
+          type: "button", class: "chip", "aria-pressed": on ? "true" : "false", "data-k": key,
+          onclick: function () {
+            var set = (it.among || st.parties.map(function (q) { return q.id; })).slice();
+            if (on) {
+              if (set.length === 1) return; // a cost needs someone to carry it
+              set = set.filter(function (id) { return id !== p.id; });
+            } else set.push(p.id);
+            it.among = set.length === st.parties.length ? null : set;
+            touch();
+            redraw(function () { renderCosts(); renderResults(); }, key);
+          }
+        }, label(p));
+      });
+      box.appendChild(el("div", { class: "cost" }, [
+        el("div", { class: "cost__top" }, [
+          el("label", {}, [el("span", { class: "lbl" }, "What"), what]),
+          el("label", {}, [el("span", { class: "lbl" }, "Amount"), el("span", { class: "money", style: "display:block" }, [el("span", { "aria-hidden": "true" }, st.cur), amt])]),
+          rm
+        ]),
+        el("div", { class: "cost__mid", style: groups ? null : "grid-template-columns:1fr" }, [
+          el("label", {}, [el("span", { class: "lbl" }, "Paid by"), by]),
+          groups ? el("label", {}, [el("span", { class: "lbl" }, "Split"), how]) : null
+        ]),
+        el("div", { class: "cost__among", role: "group", "aria-label": "Split between" }, [
+          el("span", { class: "lbl" }, "Split between"),
+          el("div", { class: "chips" }, chips)
+        ])
+      ]));
+    });
+    if (!st.items.length) box.appendChild(el("p", { class: "tool__empty" }, "No costs yet. Add the first thing someone paid for."));
+  }
+
+  // ---- who owes who ----
+  function verb(p) { return p.n > 1 ? " pay " : " pays "; }
+  function renderResults() {
+    var r = compute();
+    var owes = $("owes");
+    owes.textContent = "";
+    if (!r.total) owes.appendChild(el("p", { class: "tool__empty" }, "Add a cost with an amount to see who owes who."));
+    else if (!r.pays.length) owes.appendChild(el("p", { class: "tool__empty" }, "Everyone's even. Nobody owes anything."));
+    else owes.appendChild(el("ul", { class: "owes" }, r.pays.map(function (x) {
+      return el("li", {}, [
+        el("span", {}, [el("b", {}, label(x.from)), verb(x.from), el("b", {}, label(x.to))]),
+        el("span", { class: "amt" }, money(x.amt))
+      ]);
+    })));
+    $("total").textContent = money(r.total);
+    var body = $("ledger");
+    body.textContent = "";
+    st.parties.forEach(function (p) {
+      var b = r.bal[p.id];
+      body.appendChild(el("tr", {}, [
+        el("td", {}, label(p)),
+        el("td", {}, money(r.paid[p.id])),
+        el("td", {}, money(r.share[p.id])),
+        el("td", { class: b > 0 ? "is-owed" : b < 0 ? "is-owing" : null }, b > 0 ? "owed " + money(b) : b < 0 ? "owes " + money(-b) : "even")
+      ]));
+    });
+    return r;
+  }
+
+  function renderNote() {
+    var note = $("note");
+    note.textContent = "";
+    note.hidden = mode === "saved";
+    if (mode === "sample") {
+      note.appendChild(el("span", {}, "This is an example: a cabin weekend for seven. Change anything, or"));
+      note.appendChild(el("button", { type: "button", class: "linkish", onclick: blank }, "start a blank one"));
+    } else if (mode === "link") {
+      note.appendChild(el("span", {}, "You opened a shared split. Anything you change stays in this browser until you copy a new link."));
+    }
+  }
+
+  function blank() {
+    st = clean({ cur: st.cur, parties: [], items: [{}] });
+    FT.forget(KEY);
+    mode = "saved";
+    renderNote();
+    drawAll();
+    var first = document.querySelector("#parties .input");
+    if (first) first.focus();
+  }
+
+  $("add-party").addEventListener("click", function () {
+    if (st.parties.length >= 30) return;
+    st.parties.push({ id: FT.uid(), name: "", n: 1 });
+    touch(); drawAll();
+    var inputs = document.querySelectorAll("#parties .input");
+    inputs[inputs.length - 1].focus();
+  });
+  $("add-cost").addEventListener("click", function () {
+    if (st.items.length >= 80) return;
+    st.items.push({ id: FT.uid(), what: "", amt: "", by: st.parties[0].id, how: "person", among: null });
+    touch(); renderCosts(); renderResults();
+    var cards = document.querySelectorAll("#costs .cost");
+    cards[cards.length - 1].querySelector(".input").focus();
+  });
+  $("cur").value = st.cur;
+  $("cur").addEventListener("change", function () {
+    st.cur = $("cur").value;
+    touch(); renderCosts(); renderResults();
+  });
+  $("reset").addEventListener("click", blank);
+  $("copy-summary").addEventListener("click", function () {
+    var r = compute();
+    var lines = ["Trip costs: " + money(r.total) + " total"];
+    if (!r.pays.length) lines.push("Everyone's even.");
+    r.pays.forEach(function (x) { lines.push(label(x.from) + verb(x.from) + label(x.to) + " " + money(x.amt)); });
+    lines.push("", "Worked out with https://www.flocktrot.com/split-trip-costs/");
+    FT.copy(lines.join("\n"), this);
+  });
+  $("copy-link").addEventListener("click", function () {
+    FT.copy(FT.linkFor({ cur: st.cur, parties: st.parties, items: st.items.map(function (it) {
+      return { what: it.what, amt: it.amt, by: it.by, how: it.how, among: it.among };
+    }) }), this);
+  });
+
+  renderNote();
+  drawAll();
+})();
+</script>
+</body>
+</html>
