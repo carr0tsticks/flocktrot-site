@@ -149,6 +149,19 @@
               <button type="button" class="btn btn--ghost btn--sm" id="copy-link">Copy a link</button>
               <button type="button" class="btn btn--ghost btn--sm" id="print">Print</button>
             </div>
+            <p class="tool__hint share-note" id="share-note" hidden>
+              Copied. Everyone who opens that link gets their own copy, so nobody sees
+              what the others ticked. For one list the whole group claims from,
+              <a href="https://app.flocktrot.com" data-trip-link>save it as a trip</a>.
+            </p>
+            <div class="save-trip">
+              <a class="btn btn--amber" href="https://app.flocktrot.com" data-trip-link>
+                <span class="when-trip">Save this as a trip</span><span class="when-no-trip">Start a trip free</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+              <p class="tool__hint when-no-trip">Free. Put in your own names and this button carries the list into a trip.</p>
+              <p class="tool__hint when-trip">Free. Sign in with Google or Apple and this list is waiting in a trip, where everyone claims what they're bringing from their own phone.</p>
+            </div>
             <div class="tool__actions">
               <button type="button" class="linkish tool__hint" id="restore" hidden></button>
               <button type="button" class="linkish tool__hint" id="reset">Clear every name and tick</button>
@@ -172,11 +185,12 @@
             A link to this page is a snapshot: when someone changes their copy,
             yours doesn't move. In FlockTrot the supplies list is live for the whole
             group. Everyone claims what they're bringing from their own phone or
-            laptop, and you can see what's still unclaimed. Free, with nothing to
+            laptop, and you can see what's still unclaimed. Save this list as a
+            trip and it carries over, names and all. Free, with nothing to
             download.
           </p>
         </div>
-        <a class="btn btn--primary" href="https://app.flocktrot.com" data-app-link>Start a trip free</a>
+        <a class="btn btn--primary" href="https://app.flocktrot.com" data-trip-link><span class="when-trip">Save this as a trip</span><span class="when-no-trip">Start a trip free</span></a>
       </div>
     </div>
   </section>
@@ -633,7 +647,41 @@
     var people = order.map(function (k) { return by[k]; }).sort(function (a, b) { return b.items.length - a.items.length || a.name.localeCompare(b.name); });
     return { people: people, open: open, each: each, shared: shared };
   }
+  // Where each thing goes in FlockTrot's own supply categories: the
+  // section's, unless the item has a better fit.
+  var TRIP_CAT = { sleep: "Camping Gear", kitchen: "Cooking Tools", food: "Food", fire: "Camping Gear", safety: "First Aid", comfort: "Camping Gear", personal: "Clothing", kids: "Misc.", dogs: "Misc." };
+  var TRIP_CAT_ITEM = {
+    utensils: "Utensils", mess: "Utensils", bottle: "Camping Gear", water: "Drinks", ice: "Food",
+    drinks: "Drinks", condiments: "Condiments", basics: "Condiments",
+    sunscreen: "Toiletries", bugspray: "Toiletries", sanitizer: "Toiletries", toiletries: "Toiletries",
+    tool: "Camping Gear", map: "Camping Gear", storage: "Camping Gear", power: "Electronics", booking: "Documents & Money",
+    games: "Games", kidgames: "Games", kidsnacks: "Food", kidbags: "Camping Gear", kidclothes: "Clothing", kidsun: "Toiletries"
+  };
+  // What "Save this as a trip" carries: the list as it stands, with each
+  // name once (spelt the way it's spelt most) and items pointing at it by
+  // position. Nothing while it's still the made-up example.
+  function forTrip() {
+    if (mode === "sample") return null;
+    var t = tally(), at = {}, items = [];
+    t.people.forEach(function (p, i) { at[p.name.toLowerCase()] = i; });
+    cats().forEach(function (cat) {
+      rows(cat).forEach(function (r) {
+        var o = { t: r.t, c: TRIP_CAT_ITEM[r.id] || TRIP_CAT[cat.id] };
+        if (r.k === "e") o.e = 1;
+        else {
+          var w = (rec(r.id).w || "").trim().toLowerCase();
+          if (w && at[w] !== undefined) o.w = at[w];
+        }
+        if (r.note) o.note = r.note;
+        items.push(o);
+      });
+    });
+    if (!items.length) return null;
+    return { k: "list", v: 1, people: st.people, nights: st.nights, who: t.people.map(function (p) { return p.name; }), items: items };
+  }
+
   function renderSide() {
+    FT.setTripLinks(forTrip());
     var t = tally(), got = t.shared - t.open.length;
     $("progress").textContent = t.shared ? got + " of " + t.shared + " shared items have someone bringing them" : "";
     $("meter").style.width = t.shared ? Math.round((got / t.shared) * 100) + "%" : "0%";
@@ -681,7 +729,7 @@
     lines.push("", "Made with https://www.flocktrot.com/group-camping-checklist/");
     FT.copy(lines.join("\n"), this);
   });
-  $("copy-link").addEventListener("click", function () { FT.copy(FT.linkFor(st), this); });
+  $("copy-link").addEventListener("click", function () { FT.copy(FT.linkFor(st), this); $("share-note").hidden = mode === "sample"; });
 
   renderNote();
   drawAll();

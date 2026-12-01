@@ -8,14 +8,26 @@
 
   // Links into the website carry where the sign-up came from, the way the
   // homepage's do: app.flocktrot.com reads src / c for its sign-in funnel.
+  var appUrl = "https://app.flocktrot.com/";
   FT.tagAppLinks = function (tool) {
     var q = new URLSearchParams(location.search);
     var clean = function (s) { return (s || "").replace(/[^a-z0-9_-]/gi, "").toLowerCase().slice(0, 40); };
     var src = clean(q.get("utm_source")) || "site";
     var camp = clean(q.get("utm_campaign")) || tool;
-    document.querySelectorAll("a[data-app-link]").forEach(function (a) {
-      a.href = "https://app.flocktrot.com/?src=" + src + "&c=" + camp;
-    });
+    appUrl = "https://app.flocktrot.com/?src=" + src + "&c=" + camp;
+    document.querySelectorAll("a[data-app-link]").forEach(function (a) { a.href = appUrl; });
+  };
+
+  // "Save this as a trip": the same link, carrying what was made here in its
+  // #fragment (never sent to a server). The website keeps it through sign-in
+  // and asks before making a trip from it (web/src/lib/toolImport.js in the
+  // app's repo, which also documents the two payload shapes). With nothing
+  // worth carrying yet, it's the plain sign-up link.
+  FT.setTripLinks = function (payload) {
+    var href = payload ? appUrl + "#import=" + FT.encode(payload) : appUrl;
+    document.querySelectorAll("a[data-trip-link]").forEach(function (a) { a.href = href; });
+    // .when-trip / .when-no-trip wording follows (styles.css)
+    document.body.classList.toggle("can-save", Boolean(payload));
   };
 
   // Sticky-header hairline, as on the homepage.
