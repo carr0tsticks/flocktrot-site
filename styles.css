@@ -947,6 +947,10 @@ img, svg, video { max-width: 100%; height: auto; display: block; }
 .hero__tools { margin-top: var(--space-4); display: flex; flex-wrap: wrap; align-items: center; gap: 8px var(--space-3); font-size: .92rem; color: var(--ink-muted); }
 .hero__tools a { padding: 5px 12px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--forest-deep); font-weight: 600; text-decoration: none; }
 .hero__tools a:hover { border-color: var(--forest); }
+/* The question takes its own line: beside the hero's phones the text column
+   is about 508px at every desktop width, and question + three buttons need
+   630px, so the third button used to drop to a line by itself. */
+.hero__tools span { flex-basis: 100%; }
 @media (max-width: 900px) { .hero__tools { justify-content: center; } }
 
 /* The homepage's tools section, made to stand out (2026-11-30): an amber band
