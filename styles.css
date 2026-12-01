@@ -948,3 +948,59 @@ img, svg, video { max-width: 100%; height: auto; display: block; }
 .hero__tools a { padding: 5px 12px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--forest-deep); font-weight: 600; text-decoration: none; }
 .hero__tools a:hover { border-color: var(--forest); }
 @media (max-width: 900px) { .hero__tools { justify-content: center; } }
+
+/* The homepage's tools section, made to stand out (2026-11-30): an amber band
+   right under the hero, with a card per tool that shows a sample of what the
+   tool gives you and ends in a real button. The plain .tool-card is still
+   what the tool pages use to point at each other. */
+.tools-band {
+  background: var(--amber-soft);
+  border-block: 2px solid color-mix(in srgb, var(--amber) 55%, transparent);
+}
+.tools-band .section__head { max-width: 680px; }
+.tools-band .section__head p { color: var(--ink); }
+.tools-band__pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  margin-bottom: var(--space-4); padding: 7px 16px;
+  border-radius: 999px; background: var(--amber-ink); color: var(--on-accent);
+  font-size: .82rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+}
+.tools-band__pill svg { flex-shrink: 0; }
+
+.tool-card--big {
+  grid-template-columns: 1fr; justify-items: center; align-content: start;
+  gap: var(--space-3); padding: var(--space-6) var(--space-5) var(--space-5);
+  text-align: center;
+  border: 2px solid color-mix(in srgb, var(--amber) 45%, var(--border));
+  box-shadow: var(--shadow-md);
+}
+.tool-card--big:hover { border-color: var(--forest); box-shadow: var(--shadow-lg); }
+.tool-card--big picture { display: grid; place-items: center; width: 112px; height: 112px; border-radius: 50%; background: var(--cream); }
+.tool-card--big .bird { width: 76px; }
+.tool-card--big h3 { font-size: 1.35rem; margin: var(--space-2) 0 0; }
+.tool-card--big p { font-size: 1rem; }
+.tool-card__sample {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-3);
+  width: 100%; margin-top: var(--space-2); padding: 10px 14px;
+  border: 1px dashed var(--forest-soft); border-radius: var(--radius-sm);
+  background: var(--surface-alt); color: var(--ink);
+  font-size: .9rem; text-align: left;
+}
+.tool-card__sample b { font-weight: 600; white-space: nowrap; color: var(--forest-deep); font-variant-numeric: tabular-nums; }
+.tool-card__btn { width: 100%; margin-top: var(--space-2); }
+.tool-card--big:hover .tool-card__btn { background: var(--forest-deep); box-shadow: var(--shadow-md); }
+.tool-card--big:hover .tool-card__btn svg { transform: translateX(3px); }
+.tool-card__btn svg { flex-shrink: 0; transition: transform var(--dur) var(--ease); }
+
+/* stacked on a phone or a narrow window: the bird moves beside the words so
+   three cards don't take three screens */
+@media (max-width: 860px) {
+  .tool-card--big {
+    grid-template-columns: 72px minmax(0, 1fr); justify-items: start; text-align: left;
+    column-gap: var(--space-4); padding: var(--space-5);
+  }
+  .tool-card--big picture { width: 72px; height: 72px; grid-row: 1 / span 2; align-self: start; }
+  .tool-card--big .bird { width: 48px; }
+  .tool-card--big h3 { margin-top: 0; }
+  .tool-card__sample, .tool-card__btn { grid-column: 1 / -1; }
+}
