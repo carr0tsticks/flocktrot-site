@@ -104,9 +104,9 @@
           <span class="eyebrow">Free · voters need no account</span>
           <h1>Find trip dates that work for everyone</h1>
           <p class="tool-hero__lede">
-            Skip the thread where six people each suggest a different weekend. Send
-            one link, let each family or person tap what works, and the best dates
-            show up on their own.
+            Skip the thread where six people each suggest a different weekend. Pick a
+            few dates below, send one link, let each family or person tap what works,
+            and the best dates show up on their own.
           </p>
         </div>
         <picture>
@@ -119,18 +119,60 @@
 
   <section class="tool-section">
     <div class="wrap">
-      <section class="panel" aria-labelledby="demo-h">
-        <div class="tool__title">
-          <h2 id="demo-h">Try it: tap any answer to change it</h2>
-          <p class="tool__hint">An example vote with made-up families</p>
+      <noscript><p class="note">Setting up a vote needs JavaScript turned on.</p></noscript>
+      <div class="note" id="note" hidden></div>
+
+      <div class="tool">
+        <div class="tool__main">
+          <section class="panel" aria-labelledby="opts-h">
+            <div class="tool__title">
+              <h2 id="opts-h">Which dates could work?</h2>
+              <p class="tool__hint">A few real options beats "when is everyone free?"</p>
+            </div>
+            <div id="opts" class="rows"></div>
+            <div class="tool__actions">
+              <button type="button" class="add-row" id="add-opt">Add dates</button>
+              <button type="button" class="add-row" id="add-week">Add the same days a week later</button>
+            </div>
+          </section>
+
+          <section class="panel" aria-labelledby="who-h">
+            <div class="tool__title">
+              <h2 id="who-h">Who's answering?</h2>
+              <p class="tool__hint">A person, a couple or a whole family</p>
+            </div>
+            <div id="who" class="rows"></div>
+            <button type="button" class="add-row" id="add-who">Add a person or family</button>
+            <p class="tool__hint" style="margin-top:var(--space-3)">You can leave this empty. Anyone with the link can add their own name.</p>
+          </section>
         </div>
-        <noscript><p class="note">The example needs JavaScript turned on.</p></noscript>
+
+        <aside class="tool__side" aria-label="Send the vote">
+          <section class="panel" aria-live="polite">
+            <div class="tool__title"><h2>Send it to the group</h2></div>
+            <p class="tool__hint" id="summary"></p>
+            <div class="save-trip save-trip--first">
+              <a class="btn btn--amber" href="https://app.flocktrot.com" data-trip-link>
+                <span class="when-trip">Send this vote</span><span class="when-no-trip">Start a real vote free</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+              <p class="tool__hint when-no-trip">Free. Put in your own dates and this button turns them into a vote with a link to send.</p>
+              <p class="tool__hint when-trip">Free. Sign in with Google or Apple and you get one link to send. Only you sign up: everyone else answers from the link, with nothing to install.</p>
+            </div>
+            <div class="tool__actions">
+              <button type="button" class="linkish tool__hint" id="reset">Start a blank one</button>
+            </div>
+          </section>
+        </aside>
+      </div>
+
+      <section class="panel" aria-labelledby="demo-h" style="margin-top:var(--space-5)">
+        <div class="tool__title">
+          <h2 id="demo-h">What everyone will see</h2>
+          <p class="tool__hint">Tap an answer to try it. Nothing here is saved.</p>
+        </div>
         <div class="vote" id="vote"></div>
         <p class="vote-key" id="verdict" aria-live="polite"></p>
-        <div class="tool__actions" style="align-items:center">
-          <a class="btn btn--primary" href="https://app.flocktrot.com" data-app-link style="flex:0 1 auto">Start a real vote free</a>
-          <p class="tool__hint" style="flex:1 1 260px">Only the organiser signs up. Everyone else answers from the link, with nothing to install.</p>
-        </div>
       </section>
     </div>
   </section>
@@ -144,18 +186,18 @@
       <div class="steps">
         <div class="step">
           <div class="step__num" aria-hidden="true">1</div>
-          <h3>Start the trip without dates</h3>
-          <p>Sign up free in your browser, name the trip and choose <strong>Let the group decide</strong>. No dates needed yet.</p>
+          <h3>Pick the dates to vote on</h3>
+          <p>Add a few weekends or date ranges above, and the people or families who'll answer. Nothing to sign up for yet.</p>
         </div>
         <div class="step">
           <div class="step__num" aria-hidden="true">2</div>
-          <h3>Choose how people pick</h3>
-          <p>Every Friday to Sunday between two dates, a few options you hand-pick, or an open calendar where everyone marks the days they're free.</p>
+          <h3>Send one link</h3>
+          <p>Press <strong>Send this vote</strong> and sign in free. You get a link for the group chat. Everyone answers Works, Maybe or Can't, with no account and nothing to install.</p>
         </div>
         <div class="step">
           <div class="step__num" aria-hidden="true">3</div>
-          <h3>Send the link, then lock it in</h3>
-          <p>People answer Works, Maybe or Can't from the link. When the best dates are clear, lock them in and they become the trip's dates.</p>
+          <h3>Lock in the winner</h3>
+          <p>When the best dates are clear, lock them in and they become the trip's dates. The itinerary, packing list and shared costs follow in the same place.</p>
         </div>
       </div>
     </div>
@@ -302,7 +344,7 @@
       </div>
     </div>
     <div class="site-footer__legal">
-      <p>The example on this page runs in your browser and saves nothing. A real vote is kept with your FlockTrot trip. See our <a href="/privacy-policy.html">Privacy Policy</a>.</p>
+      <p>What you set up on this page stays in your browser until you send it. A real vote is kept with your FlockTrot trip. See our <a href="/privacy-policy.html">Privacy Policy</a>.</p>
       <p>© 2026 FlockTrot</p>
     </div>
   </div>
@@ -312,56 +354,202 @@
 <script>
 (function () {
   "use strict";
-  var el = FT.el;
+  var el = FT.el, KEY = "ft-dates-v1";
+  var $ = function (id) { return document.getElementById(id); };
   FT.tagAppLinks("trip-dates");
 
-  // An example vote, the way a real one reads: one answer per family, four
-  // Friday-to-Sunday weekends about two months out. Made-up families.
-  var WHO = ["The Parkers", "Maya & Jo", "Sam", "The Okafors"];
+  var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  var DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
   var LABEL = { yes: "Works", maybe: "Maybe", no: "Can't" };
   var NEXT = { yes: "maybe", maybe: "no", no: "yes" };
-  var answers = [
+  // what the preview's answers start as, so it reads like a vote in progress
+  var PATTERN = [
     ["yes", "yes", "no", "maybe"],
     ["no", "yes", "yes", "yes"],
     ["yes", "maybe", "yes", "no"],
     ["maybe", "yes", "no", "yes"]
   ];
-  var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  var first = new Date();
-  first.setHours(12, 0, 0, 0);
-  first.setDate(first.getDate() + 49);
-  while (first.getDay() !== 5) first.setDate(first.getDate() + 1);
-  var weekends = [0, 1, 2, 3].map(function (i) {
-    var a = new Date(first); a.setDate(a.getDate() + i * 7);
-    var b = new Date(a); b.setDate(b.getDate() + 2);
-    return MONTHS[a.getMonth()] + " " + a.getDate() + " – " + (a.getMonth() === b.getMonth() ? "" : MONTHS[b.getMonth()] + " ") + b.getDate();
-  });
+  var MAX_OPTS = 30, MAX_WHO = 30, MAX_NIGHTS = 60;
 
-  function tally(col) {
-    var t = { yes: 0, maybe: 0, no: 0 };
-    answers.forEach(function (row) { t[row[col]]++; });
-    return t;
+  // Dates are plain "YYYY-MM-DD" strings throughout; a Date at noon only for
+  // arithmetic and weekday names, so a clock change can't shift the day.
+  function parse(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
+    if (!m) return null;
+    var d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 12);
+    return d.getMonth() === Number(m[2]) - 1 && d.getDate() === Number(m[3]) ? d : null;
   }
-  function render(focusKey) {
-    var totals = weekends.map(function (_, c) { return tally(c); });
+  function iso(d) {
+    return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+  }
+  function plus(isoDay, n) { var d = parse(isoDay); d.setDate(d.getDate() + n); return iso(d); }
+  function nights(o) { return Math.round((parse(o.e) - parse(o.s)) / 86400000); }
+  var today = iso(new Date());
+  function ok(o) { return Boolean(parse(o.s) && parse(o.e) && o.e >= o.s && o.e >= today && nights(o) <= MAX_NIGHTS); }
+  function dates(o) {
+    var a = parse(o.s), b = parse(o.e);
+    if (o.s === o.e) return MONTHS[a.getMonth()] + " " + a.getDate();
+    return MONTHS[a.getMonth()] + " " + a.getDate() + " – " + (a.getMonth() === b.getMonth() ? "" : MONTHS[b.getMonth()] + " ") + b.getDate();
+  }
+  function weekdays(o) {
+    var a = parse(o.s), b = parse(o.e);
+    return o.s === o.e ? DAYS[a.getDay()] : DAYS[a.getDay()] + " to " + DAYS[b.getDay()];
+  }
+
+  // What the page opens with: four Friday-to-Sunday weekends about two months
+  // out and made-up families, so the first look shows a vote, not a form.
+  function sample() {
+    var first = new Date();
+    first.setHours(12, 0, 0, 0);
+    first.setDate(first.getDate() + 49);
+    while (first.getDay() !== 5) first.setDate(first.getDate() + 1);
+    return {
+      opts: [0, 1, 2, 3].map(function (i) { var s = plus(iso(first), i * 7); return { s: s, e: plus(s, 2) }; }),
+      who: ["The Parkers", "Maya & Jo", "Sam", "The Okafors"]
+    };
+  }
+
+  // Anything read from storage is checked into this shape.
+  function clean(raw) {
+    if (!raw || typeof raw !== "object") return null;
+    var opts = (Array.isArray(raw.opts) ? raw.opts : []).slice(0, MAX_OPTS).map(function (o) {
+      o = o || {};
+      return { id: FT.uid(), s: parse(o.s) ? o.s : "", e: parse(o.e) ? o.e : "" };
+    });
+    var who = (Array.isArray(raw.who) ? raw.who : []).slice(0, MAX_WHO).map(function (w) {
+      return { id: FT.uid(), name: FT.text(typeof w === "string" ? w : w && w.name, 30) };
+    });
+    if (!opts.length) opts.push({ id: FT.uid(), s: "", e: "" });
+    return { opts: opts, who: who };
+  }
+
+  var loaded = FT.load(KEY);
+  var st = loaded ? clean(loaded.data) : null;
+  var mode = st ? "saved" : "sample";
+  if (!st) st = clean(sample());
+  var answers = {}; // the preview's taps: "whoId|optId" -> yes | maybe | no
+
+  function touch() {
+    mode = "saved";
+    FT.save(KEY, { opts: st.opts.map(function (o) { return { s: o.s, e: o.e }; }), who: st.who.map(function (w) { return w.name; }) });
+    renderNote();
+  }
+  function valid() {
+    var seen = {};
+    return st.opts.filter(ok).filter(function (o) {
+      var k = o.s + "_" + o.e;
+      if (seen[k]) return false;
+      seen[k] = true;
+      return true;
+    }).sort(function (a, b) { return a.s < b.s ? -1 : a.s > b.s ? 1 : a.e < b.e ? -1 : 1; });
+  }
+  function names() {
+    var seen = {};
+    return st.who.filter(function (w) {
+      var k = w.name.trim().toLowerCase();
+      if (!k || seen[k]) return false;
+      seen[k] = true;
+      return true;
+    });
+  }
+
+  // What "Send this vote" carries: the dates in order and the names, once
+  // each. Nothing while it's still the made-up example or no date is usable.
+  function forTrip() {
+    if (mode === "sample") return null;
+    var opts = valid();
+    if (!opts.length) return null;
+    return { k: "dates", v: 1, options: opts.map(function (o) { return { s: o.s, e: o.e }; }), who: names().map(function (w) { return w.name.trim(); }) };
+  }
+
+  function renderOpts(focusId) {
+    var box = $("opts");
+    box.textContent = "";
+    st.opts.forEach(function (o, i) {
+      var problem = "";
+      if (o.s && o.e) {
+        if (o.e < o.s) problem = "The last day is before the first.";
+        else if (o.e < today) problem = "These dates have passed.";
+        else if (nights(o) > MAX_NIGHTS) problem = "Keep it under two months.";
+      }
+      var from = el("input", { type: "date", class: "input", value: o.s, min: today, "aria-label": "First day, option " + (i + 1), "data-k": o.id + "-s" });
+      var to = el("input", { type: "date", class: "input", value: o.e, min: o.s || today, "aria-label": "Last day, option " + (i + 1), "data-k": o.id + "-e" });
+      from.addEventListener("change", function () {
+        // moving the first day keeps the stay the same length
+        var keep = parse(o.s) && parse(o.e) && o.e >= o.s ? nights(o) : 2;
+        o.s = from.value;
+        if (parse(o.s)) o.e = plus(o.s, keep);
+        touch(); renderOpts(o.id + "-e"); renderRest();
+      });
+      to.addEventListener("change", function () {
+        o.e = to.value;
+        touch(); renderOpts(o.id + "-e"); renderRest();
+      });
+      box.appendChild(el("div", { class: "dates-row" }, [
+        el("label", {}, [el("span", { class: "lbl" }, "First day"), from]),
+        el("label", {}, [el("span", { class: "lbl" }, "Last day"), to]),
+        el("p", { class: "dates-row__what" + (problem ? " is-off" : "") }, problem || (ok(o) ? weekdays(o) + (o.s === o.e ? ", a day trip" : ", " + nights(o) + (nights(o) === 1 ? " night" : " nights")) : "Pick both days")),
+        el("button", {
+          type: "button", class: "icon-btn", "aria-label": "Remove option " + (i + 1), disabled: st.opts.length < 2,
+          onclick: function () { st.opts.splice(i, 1); touch(); renderOpts(); renderRest(); }
+        }, FT.icon("x"))
+      ]));
+    });
+    $("add-opt").disabled = st.opts.length >= MAX_OPTS;
+    $("add-week").disabled = st.opts.length >= MAX_OPTS || !valid().length;
+    var again = focusId && box.querySelector('[data-k="' + focusId + '"]');
+    if (again) again.focus();
+  }
+
+  function renderWho(focusLast) {
+    var box = $("who");
+    box.textContent = "";
+    st.who.forEach(function (w, i) {
+      var input = el("input", { type: "text", class: "input", value: w.name, maxlength: 30, placeholder: "Name " + (i + 1), "aria-label": "Name " + (i + 1) });
+      input.addEventListener("input", function () { w.name = input.value; touch(); renderRest(); });
+      box.appendChild(el("div", { class: "who-row" }, [
+        input,
+        el("button", { type: "button", class: "icon-btn", "aria-label": "Remove " + (w.name.trim() || "name " + (i + 1)), onclick: function () { st.who.splice(i, 1); touch(); renderWho(); renderRest(); } }, FT.icon("x"))
+      ]));
+    });
+    if (!st.who.length) box.appendChild(el("p", { class: "tool__empty" }, "Nobody listed. People will add their own names when they answer."));
+    $("add-who").disabled = st.who.length >= MAX_WHO;
+    if (focusLast) { var inputs = box.querySelectorAll(".input"); if (inputs.length) inputs[inputs.length - 1].focus(); }
+  }
+
+  // The preview: the same table a voter sees, with their dates and names.
+  function renderVote(focusKey) {
+    var opts = valid(), box = $("vote");
+    box.textContent = "";
+    if (!opts.length) {
+      box.appendChild(el("p", { class: "tool__empty" }, "Add at least one set of dates to see the vote."));
+      $("verdict").textContent = "";
+      return;
+    }
+    var people = names();
+    var rows = people.length ? people.map(function (w) { return { id: w.id, name: w.name.trim() }; }) : [{ id: "you", name: "You" }, { id: "other", name: "Someone else" }];
+    var get = function (r, c) { return answers[rows[r].id + "|" + opts[c].id] || PATTERN[r % 4][c % 4]; };
+    var totals = opts.map(function (_, c) {
+      var t = { yes: 0, maybe: 0, no: 0 };
+      rows.forEach(function (_, r) { t[get(r, c)]++; });
+      return t;
+    });
     var best = 0;
     totals.forEach(function (t, c) {
       var b = totals[best];
       if (t.yes > b.yes || (t.yes === b.yes && t.maybe > b.maybe)) best = c;
     });
-    var box = document.getElementById("vote");
-    box.textContent = "";
-    box.appendChild(el("table", {}, [
-      el("thead", {}, el("tr", {}, [el("td", {})].concat(weekends.map(function (w) {
-        return el("th", { scope: "col" }, [el("b", {}, w), "Fri to Sun"]);
+    var table = el("table", { style: "min-width:" + (150 + opts.length * 108) + "px" }, [
+      el("thead", {}, el("tr", {}, [el("td", {})].concat(opts.map(function (o) {
+        return el("th", { scope: "col" }, [el("b", {}, dates(o)), weekdays(o)]);
       })))),
-      el("tbody", {}, WHO.map(function (name, r) {
-        return el("tr", {}, [el("th", { scope: "row" }, name)].concat(weekends.map(function (w, c) {
-          var v = answers[r][c], key = r + "-" + c;
+      el("tbody", {}, rows.map(function (row, r) {
+        return el("tr", {}, [el("th", { scope: "row" }, row.name)].concat(opts.map(function (o, c) {
+          var v = get(r, c), key = row.id + "|" + o.id;
           return el("td", {}, el("button", {
             type: "button", "data-v": v, "data-k": key,
-            "aria-label": name + ", " + w + ": " + LABEL[v] + ". Tap to change",
-            onclick: function () { answers[r][c] = NEXT[v]; render(key); }
+            "aria-label": row.name + ", " + dates(o) + ": " + LABEL[v] + ". Tap to change",
+            onclick: function () { answers[key] = NEXT[v]; renderVote(key); }
           }, LABEL[v]));
         })));
       })),
@@ -372,15 +560,64 @@
           c === best ? el("div", {}, el("span", { class: "best" }, "Best so far")) : null
         ]);
       }))))
-    ]));
+    ]);
+    box.appendChild(table);
     var b = totals[best];
-    document.getElementById("verdict").textContent =
-      "Best so far: " + weekends[best] + ". " + b.yes + " of " + WHO.length + " can go" +
+    $("verdict").textContent = "Best so far: " + dates(opts[best]) + ". " + b.yes + " of " + rows.length + " can go" +
       (b.maybe ? ", " + b.maybe + " maybe" : "") + (b.no ? ", " + b.no + " can't" : "") + ".";
     var again = focusKey && box.querySelector('[data-k="' + focusKey + '"]');
     if (again) again.focus();
   }
-  render();
+
+  function renderSummary() {
+    var n = valid().length, w = names().length;
+    $("summary").textContent = !n ? "Add at least one set of dates."
+      : n + (n === 1 ? " set of dates" : " sets of dates") + (w ? ", " + w + " answering" : ", open to anyone with the link") + ".";
+    FT.setTripLinks(forTrip());
+  }
+  function renderRest() { renderVote(); renderSummary(); $("add-week").disabled = st.opts.length >= MAX_OPTS || !valid().length; }
+
+  function renderNote() {
+    var note = $("note");
+    note.textContent = "";
+    note.hidden = mode === "saved";
+    if (mode === "sample") {
+      note.appendChild(el("span", {}, "This is an example: four weekends and made-up families. Change anything, or"));
+      note.appendChild(el("button", { type: "button", class: "linkish", onclick: blank }, "start a blank one"));
+    }
+  }
+  function blank() {
+    st = clean({ opts: [{}], who: ["", ""] });
+    answers = {};
+    FT.forget(KEY);
+    mode = "saved";
+    renderNote(); renderOpts(); renderWho(); renderRest();
+    var first = document.querySelector("#opts .input");
+    if (first) first.focus();
+  }
+
+  $("add-opt").addEventListener("click", function () {
+    if (st.opts.length >= MAX_OPTS) return;
+    var o = { id: FT.uid(), s: "", e: "" };
+    st.opts.push(o);
+    touch(); renderOpts(o.id + "-s"); renderRest();
+  });
+  $("add-week").addEventListener("click", function () {
+    var good = valid();
+    if (st.opts.length >= MAX_OPTS || !good.length) return;
+    var last = good[good.length - 1];
+    var o = { id: FT.uid(), s: plus(last.s, 7), e: plus(last.e, 7) };
+    st.opts.push(o);
+    touch(); renderOpts(o.id + "-s"); renderRest();
+  });
+  $("add-who").addEventListener("click", function () {
+    if (st.who.length >= MAX_WHO) return;
+    st.who.push({ id: FT.uid(), name: "" });
+    touch(); renderWho(true); renderRest();
+  });
+  $("reset").addEventListener("click", blank);
+
+  renderNote(); renderOpts(); renderWho(); renderRest();
 })();
 </script>
 </body>
