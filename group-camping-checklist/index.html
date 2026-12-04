@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Group Camping Checklist: Who's Bringing What | FlockTrot</title>
-<meta name="description" content="A free camping checklist for groups: what the group shares, what everyone brings, and a name on each shared item. Print it or send the link. No sign-up.">
+<title>Group Supplies Checklist for Camping &amp; Group Trips | FlockTrot</title>
+<meta name="description" content="Free supplies checklist for camping and group trips: what to share, what everyone packs, and a name on each shared item. Print or send it. No sign-up.">
 <link rel="canonical" href="https://www.flocktrot.com/group-camping-checklist/">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="theme-color" content="#FAF3E7" media="(prefers-color-scheme: light)">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FlockTrot">
 <meta property="og:url" content="https://www.flocktrot.com/group-camping-checklist/">
-<meta property="og:title" content="Group Camping Checklist: who's bringing what">
+<meta property="og:title" content="Group Supplies Checklist: who's bringing what">
 <meta property="og:description" content="What the group shares, what everyone brings, and a name on every shared item. Print it or send the link. Free, no sign-up.">
 <meta property="og:image" content="https://www.flocktrot.com/img/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -38,12 +38,12 @@
     {
       "@type": "WebApplication",
       "@id": "https://www.flocktrot.com/group-camping-checklist/#tool",
-      "name": "Group Camping Checklist",
+      "name": "Group Supplies Checklist",
       "url": "https://www.flocktrot.com/group-camping-checklist/",
       "applicationCategory": "LifestyleApplication",
       "operatingSystem": "Any",
       "browserRequirements": "A current web browser with JavaScript",
-      "description": "A camping checklist for groups that separates shared gear from personal gear and records who is bringing each shared item. Runs in the browser with no account.",
+      "description": "A supplies checklist for camping and other group trips that separates shared gear from personal gear and records who is bringing each shared item. Runs in the browser with no account.",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
       "publisher": { "@type": "Organization", "name": "FlockTrot", "url": "https://www.flocktrot.com/" }
     },
@@ -51,7 +51,7 @@
       "@type": "BreadcrumbList",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "FlockTrot", "item": "https://www.flocktrot.com/" },
-        { "@type": "ListItem", "position": 2, "name": "Group camping checklist", "item": "https://www.flocktrot.com/group-camping-checklist/" }
+        { "@type": "ListItem", "position": 2, "name": "Group supplies checklist", "item": "https://www.flocktrot.com/group-camping-checklist/" }
       ]
     },
     {
@@ -59,7 +59,7 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What should a group share on a camping trip, and what should everyone bring?",
+          "name": "What should a group share on a trip, and what should everyone bring?",
           "acceptedAnswer": { "@type": "Answer", "text": "Share anything the camp only needs one or two of: the stove and fuel, coolers, pots and pans, the water jug, lanterns, the first aid kit, a canopy and firewood. Everyone brings what touches their own body or bed: sleeping bag, pad, headlamp, mug and plate, clothes and toiletries." }
         },
         {
@@ -109,7 +109,7 @@
       <div class="tool-hero__grid">
         <div>
           <span class="eyebrow">Free tool · no sign-up</span>
-          <h1>Group camping checklist</h1>
+          <h1>Group supplies checklist</h1>
           <p class="tool-hero__lede">
             The gear your group shares and the gear everyone packs for themselves.
             Put a name on each shared item, so you arrive with one stove and one
@@ -197,7 +197,7 @@
 
   <section class="section section--alt guide-section">
     <div class="wrap wrap--prose prose guide">
-      <h2>How to pack for a group camping trip</h2>
+      <h2>How to pack for a group trip</h2>
       <p>
         Packing for one is a list. Packing for a group is a coordination problem:
         the gear that matters most is the gear only one person needs to bring, and
@@ -318,7 +318,7 @@
         <h4>Free tools</h4>
         <ul>
           <li><a href="/split-trip-costs/">Trip cost splitter</a></li>
-          <li><a href="/group-camping-checklist/">Group camping checklist</a></li>
+          <li><a href="/group-camping-checklist/">Group supplies checklist</a></li>
           <li><a href="/group-trip-dates/">Find trip dates</a></li>
         </ul>
       </div>
@@ -722,7 +722,7 @@
   $("print").addEventListener("click", function () { window.print(); });
   $("copy-list").addEventListener("click", function () {
     var t = tally();
-    var lines = ["Camping checklist: " + st.people + (st.people === 1 ? " person, " : " people, ") + st.nights + (st.nights === 1 ? " night" : " nights"), ""];
+    var lines = ["Supplies checklist: " + st.people + (st.people === 1 ? " person, " : " people, ") + st.nights + (st.nights === 1 ? " night" : " nights"), ""];
     t.people.forEach(function (p) { lines.push(p.name + ": " + p.items.join(", ")); });
     if (t.open.length) lines.push("Still needs someone: " + t.open.join(", "));
     if (t.each.length) lines.push("", "Everyone brings their own: " + t.each.join(", "));
